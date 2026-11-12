@@ -230,10 +230,10 @@
   <div class="panel" id="pGyp" role="tabpanel" aria-labelledby="tGyp" hidden>
     <section class="card">
       <h2>Gyprock on the outside · seen from outside · 1200 × 2400 sheets</h2>
-      <p class="gpsum"><span><b>4</b> sheets</span><span><b>22</b> cuts</span><span>one <b>2400 × 920</b> piece left over for the inside</span></p>
+      <p class="gpsum"><span><b>4</b> sheets</span><span><b>10</b> cuts, all straight</span><span><b>6</b> offcut blocks behind the joins</span><span>one <b>2400 × 920</b> piece left over for the inside</span></p>
       <svg id="gpWall" role="img" aria-label="Wall B seen from outside covered in six gyprock pieces, A to F, with a ply strip along the bottom"></svg>
       <div class="legend" id="gpLegend"></div>
-      <p class="cap">Every join lands halfway across an upright, so both pieces get screwed into wood. That's why the strips beside the window and door carry a thin tab, <span class="mono">53</span> wide, down the side of each gap.</p>
+      <p class="cap">All six pieces are plain rectangles. Each one stops at the edge of the window or door gap, so the joins line up with the gaps. Where a join has no wood behind it, a bit of offcut gets screwed in first. They're the red dashed boxes.</p>
     </section>
     <section class="card">
       <h2>Where each piece comes from · red lines are cuts, hatching is waste</h2>
@@ -248,22 +248,19 @@
               <li>Cut <span class="mono">55</span> off one end, so it's <span class="mono">2345</span> long.</li>
               <li>Cut along the length at <span class="mono">600</span>. That's A.</li>
               <li>Cut <span class="mono">55</span> off the long edge of the rest. That's B, <span class="mono">545</span> wide.</li>
-              <li>A, on the edge that faces the window: a notch <span class="mono">53</span> deep, <span class="mono">1200</span> up from the bottom, and another <span class="mono">280</span> down from the top.</li>
-              <li>B, the same two notches on its window edge. On its door edge, one notch <span class="mono">53</span> deep, <span class="mono">325</span> down from the top.</li>
             </ol></li>
           <li><b>Sheet 2 → C</b>
             <ol>
               <li>Cut <span class="mono">55</span> off one end, then along the length at <span class="mono">1080</span>.</li>
-              <li>On the edge beside the door: a notch <span class="mono">53</span> deep, <span class="mono">325</span> down from the top.</li>
             </ol></li>
           <li><b>Sheet 3 → D and E</b>
             <ol>
-              <li>Cut across at <span class="mono">1925</span>. That's D, which goes under the window lying on its side, uncut along its height.</li>
-              <li>From the <span class="mono">475</span>-wide piece left, cut a strip <span class="mono">325</span> wide, then cut it to <span class="mono">1040</span>. That's E, above the door.</li>
+              <li>Cut across at the window width, <span class="mono">1820</span> on paper. That's D, which goes under the window lying on its side.</li>
+              <li>From the <span class="mono">580</span>-wide piece left, cut a strip <span class="mono">325</span> wide, then cut it to the door width, <span class="mono">935</span>. That's E, above the door.</li>
             </ol></li>
           <li><b>Sheet 4 → F</b>
             <ol>
-              <li>Cut a strip <span class="mono">280</span> wide along the long edge, then cut it to <span class="mono">1925</span>. That's F, above the window.</li>
+              <li>Cut a strip <span class="mono">280</span> wide along the long edge, then cut it to the window width. That's F, above the window.</li>
               <li>Keep the <span class="mono">2400 × 920</span> that's left for the inside walls.</li>
             </ol></li>
         </ol>
@@ -271,9 +268,15 @@
       <section class="card">
         <h2>Putting it up</h2>
         <ol class="steps">
-          <li>Measure the real gaps first. The tabs are <span class="mono">53</span> on paper: from the middle of the tall upright to the edge of the gap. The window came out <span class="mono">1815</span>, so one of its tabs may need to be a few mm narrower.</li>
+          <li>Measure the real gaps first. D and F are as wide as the window gap and E is as wide as the door gap. The window came out <span class="mono">1815</span>, so D and F are probably <span class="mono">1815</span>, not <span class="mono">1820</span>.</li>
+          <li>Screw in the six offcut blocks (red dashed boxes) so every join has wood behind it:
+            <ol>
+              <li>Under the window: an upright <span class="mono">1220</span> long against each side of the gap, between the bottom plank and the plank under the window. It sits flush with the gap's edge, so D's ends land on it.</li>
+              <li>Above the window: a block <span class="mono">140</span> long at each top corner, between the window beam and the top plank. Lay it flat, wide face out, centred on the gap's edge, so A or B and F both screw into it.</li>
+              <li>Above the door: the same at each top corner, <span class="mono">185</span> long, between the door beam and the top plank.</li>
+            </ol></li>
           <li>Ply strip first: <span class="mono">80</span> high along the bottom, <span class="mono">10</span> off the floor, either side of the door. Joining it on an upright is fine. It's what lets D be one whole sheet, and it takes the knocks at floor level better than gyprock.</li>
-          <li>Hang A, D, F, then B, E, C. Each piece sits on the ply strip or the piece below it, and its top lands flush with the top of the wall.</li>
+          <li>Hang the tall strips A, B and C first, then D, F and E between them. Every top lands flush with the top of the wall.</li>
           <li>Screws <span class="mono">12</span> in from each edge, every <span class="mono">200</span> along the edges and <span class="mono">300</span> across the middle.</li>
           <li>Run acoustic sealant along every join and along the top of the ply strip.</li>
         </ol>
@@ -813,18 +816,17 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
 {
   const GB = 90;   // gyprock starts on an 80 ply strip, 10 off the floor
   const rect = (x, y, w, h) => [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
-  // pieces in wall coordinates; every vertical join sits on the middle of an upright
+  // pieces in wall coordinates; every one is a plain rectangle that stops at a gap edge
   const P = [
-    {id:'A', s:1, size:'600 × 2345', at:[274,1150],
-      pts:[[0,GB],[547.5,GB],[547.5,1290],[600,1290],[600,2155],[547.5,2155],[547.5,H],[0,H]]},
-    {id:'B', s:1, size:'545 × 2345', at:[2692,1150],
-      pts:[[2472.5,GB],[2965,GB],[2965,2110],[2912.5,2110],[2912.5,H],[2472.5,H],[2472.5,2155],[2420,2155],[2420,1290],[2472.5,1290]]},
-    {id:'C', s:2, size:'1080 × 2345', at:[4466,1150],
-      pts:[[3900,GB],[L,GB],[L,H],[3952.5,H],[3952.5,2110],[3900,2110]]},
-    {id:'D', s:3, size:'1925 × 1200', at:[1510,640], pts:rect(547.5,GB,1925,1200)},
-    {id:'E', s:3, size:'1040 × 325', at:[3432,2272], pts:rect(2912.5,2110,1040,325)},
-    {id:'F', s:4, size:'1925 × 280', at:[1510,2295], pts:rect(547.5,2155,1925,280)},
+    {id:'A', s:1, size:'600 × 2345', at:[300,1150], pts:rect(0,GB,600,H-GB)},
+    {id:'B', s:1, size:'545 × 2345', at:[2692,1150], pts:rect(2420,GB,545,H-GB)},
+    {id:'C', s:2, size:'1080 × 2345', at:[4440,1150], pts:rect(3900,GB,L-3900,H-GB)},
+    {id:'D', s:3, size:'1820 × 1200', at:[1510,640], pts:rect(600,GB,1820,1200)},
+    {id:'E', s:3, size:'935 × 325', at:[3432,2272], pts:rect(2965,2110,935,325)},
+    {id:'F', s:4, size:'1820 × 280', at:[1510,2295], pts:rect(600,2155,1820,280)},
   ];
+  // offcut blocks behind joins that have no wood: [x, y, w, h]
+  const X = [[600,35,35,1220],[2385,35,35,1220],[565,2225,90,140],[2365,2225,90,140],[2930,2180,90,185],[3845,2180,90,185]];
   const poly = pts => pts.map(([x,y]) => `${x},${y}`).join(' ');
 
   // the wall, seen from outside
@@ -844,6 +846,8 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
   for (const p of P){
     e('polygon', {points:poly(p.pts.map(([x,y]) => [x, SY(y)])), fill:`var(--g${p.s})`, 'fill-opacity':.62, stroke:'var(--ink)', 'stroke-width':7, 'stroke-linejoin':'round'});
   }
+  for (const [x, y, bw, bh] of X)
+    e('rect', {x, y:SY(y+bh), width:bw, height:bh, fill:'none', stroke:'var(--accent)', 'stroke-width':9, 'stroke-dasharray':'26 14'});
   for (const p of P){
     const [cx, cy] = p.at, tall = p.id < 'D';
     tx(w, cx, SY(cy) - (tall ? 110 : 40), p.id, 'gpl');
@@ -868,10 +872,10 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
     {n:2, ox:1500, oy:0, W:1200, Hs:2400, put:[
       {id:'C', f:([x,y]) => [x-3900, 2400-(y-GB)]}]},
     {n:3, ox:3000, oy:0, W:2400, Hs:1200, put:[
-      {id:'D', f:([x,y]) => [x-547.5, 1200-(y-GB)]},
-      {id:'E', f:([x,y]) => [1925+(y-2110), x-2912.5], turned:true}]},
+      {id:'D', f:([x,y]) => [x-600, 1200-(y-GB)]},
+      {id:'E', f:([x,y]) => [1820+(y-2110), x-2965], turned:true}]},
     {n:4, ox:3000, oy:1500, W:2400, Hs:1200, keep:[0,0,2400,920], put:[
-      {id:'F', f:([x,y]) => [x-547.5, 1200-(y-2155)]}]},
+      {id:'F', f:([x,y]) => [x-600, 1200-(y-2155)]}]},
   ];
   for (const sh of SH){
     const g = e('g', {transform:`translate(${sh.ox} ${sh.oy})`}, c);
@@ -902,7 +906,7 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
   }
 
   const lg = document.getElementById('gpLegend');
-  for (const [c2, n] of [['--g1','Sheet 1 · A, B'],['--g2','Sheet 2 · C'],['--g3','Sheet 3 · D, E'],['--g4','Sheet 4 · F'],['--ply','Ply strip']]){
+  for (const [c2, n] of [['--g1','Sheet 1 · A, B'],['--g2','Sheet 2 · C'],['--g3','Sheet 3 · D, E'],['--g4','Sheet 4 · F'],['--ply','Ply strip'],['--accent','Offcut block']]){
     const sp = document.createElement('span'); const i = document.createElement('i');
     i.style.background = `var(${c2})`; sp.append(i, n); lg.appendChild(sp);
   }
