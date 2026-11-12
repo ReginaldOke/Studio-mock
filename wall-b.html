@@ -230,10 +230,10 @@
   <div class="panel" id="pGyp" role="tabpanel" aria-labelledby="tGyp" hidden>
     <section class="card">
       <h2>Gyprock on the outside · seen from outside · 1200 × 2400 sheets</h2>
-      <p class="gpsum"><span><b>4</b> sheets</span><span><b>10</b> cuts, all straight</span><span><b>6</b> offcut blocks behind the joins</span><span>one <b>2400 × 920</b> piece left over for the inside</span></p>
-      <svg id="gpWall" role="img" aria-label="Wall B seen from outside covered in six gyprock pieces, A to F, with a ply strip along the bottom"></svg>
+      <p class="gpsum"><span><b>4</b> sheets</span><span><b>9</b> cuts, all straight</span><span><b>6</b> offcut blocks behind the joins</span><span><b>1820 × 865</b> and <b>580 × 1200</b> left over for the inside</span></p>
+      <svg id="gpWall" role="img" aria-label="Wall B seen from outside covered in seven gyprock pieces, A to G, with a ply strip along the top"></svg>
       <div class="legend" id="gpLegend"></div>
-      <p class="cap">All six pieces are plain rectangles. Each one stops at the edge of the window or door gap, so the joins line up with the gaps. Where a join has no wood behind it, a bit of offcut gets screwed in first. They're the red dashed boxes.</p>
+      <p class="cap">All seven pieces are plain rectangles. Each one stops at the edge of the window or door gap, so the joins line up with the gaps. Where a join has no wood behind it, a bit of offcut gets screwed in first. They're the red dashed boxes.</p>
     </section>
     <section class="card">
       <h2>Where each piece comes from · red lines are cuts, hatching is waste</h2>
@@ -245,23 +245,24 @@
         <ol class="steps">
           <li><b>Sheet 1 → A and B</b>
             <ol>
-              <li>Cut <span class="mono">55</span> off one end, so it's <span class="mono">2345</span> long.</li>
-              <li>Cut along the length at <span class="mono">600</span>. That's A.</li>
+              <li>Cut along the length at <span class="mono">600</span>. That's A, full length.</li>
               <li>Cut <span class="mono">55</span> off the long edge of the rest. That's B, <span class="mono">545</span> wide.</li>
             </ol></li>
           <li><b>Sheet 2 → C</b>
             <ol>
-              <li>Cut <span class="mono">55</span> off one end, then along the length at <span class="mono">1080</span>.</li>
+              <li>Cut along the length at <span class="mono">1080</span>. That's C, full length.</li>
             </ol></li>
           <li><b>Sheet 3 → D and E</b>
             <ol>
               <li>Cut across at the window width, <span class="mono">1820</span> on paper. That's D, which goes under the window lying on its side.</li>
-              <li>From the <span class="mono">580</span>-wide piece left, cut a strip <span class="mono">325</span> wide, then cut it to the door width, <span class="mono">935</span>. That's E, above the door.</li>
+              <li>From the <span class="mono">580</span>-wide piece left, cut a strip <span class="mono">300</span> wide, then cut it to the door width, <span class="mono">935</span>. That's E, above the door.</li>
             </ol></li>
-          <li><b>Sheet 4 → F</b>
+          <li><b>Sheet 4 → F and G</b>
             <ol>
-              <li>Cut a strip <span class="mono">280</span> wide along the long edge, then cut it to the window width. That's F, above the window.</li>
-              <li>Keep the <span class="mono">2400 × 920</span> that's left for the inside walls.</li>
+              <li>Cut across at the window width.</li>
+              <li>From that piece, cut a strip <span class="mono">255</span> wide along the long edge. That's F, above the window.</li>
+              <li>Cut an <span class="mono">80</span> strip off the opposite long edge. That's G, which goes under D along the floor.</li>
+              <li>Keep the <span class="mono">1820 × 865</span> and the <span class="mono">580 × 1200</span> for the inside walls.</li>
             </ol></li>
         </ol>
       </section>
@@ -275,10 +276,11 @@
               <li>Above the window: a block <span class="mono">140</span> long at each top corner, between the window beam and the top plank. Lay it flat, wide face out, centred on the gap's edge, so A or B and F both screw into it.</li>
               <li>Above the door: the same at each top corner, <span class="mono">185</span> long, between the door beam and the top plank.</li>
             </ol></li>
-          <li>Ply strip first: <span class="mono">80</span> high along the bottom, <span class="mono">10</span> off the floor, either side of the door. Joining it on an upright is fine. It's what lets D be one whole sheet, and it takes the knocks at floor level better than gyprock.</li>
-          <li>Hang the tall strips A, B and C first, then D, F and E between them. Every top lands flush with the top of the wall.</li>
+          <li>Hang the tall strips A, B and C first, sitting on a <span class="mono">10</span> packer so they're off the floor. Their tops land at <span class="mono">2410</span>.</li>
+          <li>Then G along the floor under the window, D on top of it, then F and E. F and E's tops line up with the tall strips.</li>
+          <li>Ply strip last: <span class="mono">25</span> high along the whole top, screwed into the top plank. That's all the gap there is, because the wall is <span class="mono">2435</span> and the sheets are <span class="mono">2400</span>.</li>
           <li>Screws <span class="mono">12</span> in from each edge, every <span class="mono">200</span> along the edges and <span class="mono">300</span> across the middle.</li>
-          <li>Run acoustic sealant along every join and along the top of the ply strip.</li>
+          <li>Run acoustic sealant along every join and along both edges of the ply strip.</li>
         </ol>
       </section>
     </div>
@@ -814,16 +816,17 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
 
 /* ---------- gyprock layout ---------- */
 {
-  const GB = 90;   // gyprock starts on an 80 ply strip, 10 off the floor
+  const GB = 10, GT = 2410;   // gyprock sits 10 off the floor; a 25 ply strip fills the top
   const rect = (x, y, w, h) => [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   // pieces in wall coordinates; every one is a plain rectangle that stops at a gap edge
   const P = [
-    {id:'A', s:1, size:'600 × 2345', at:[300,1150], pts:rect(0,GB,600,H-GB)},
-    {id:'B', s:1, size:'545 × 2345', at:[2692,1150], pts:rect(2420,GB,545,H-GB)},
-    {id:'C', s:2, size:'1080 × 2345', at:[4440,1150], pts:rect(3900,GB,L-3900,H-GB)},
-    {id:'D', s:3, size:'1820 × 1200', at:[1510,640], pts:rect(600,GB,1820,1200)},
-    {id:'E', s:3, size:'935 × 325', at:[3432,2272], pts:rect(2965,2110,935,325)},
-    {id:'F', s:4, size:'1820 × 280', at:[1510,2295], pts:rect(600,2155,1820,280)},
+    {id:'A', s:1, size:'600 × 2400', at:[300,1210], pts:rect(0,GB,600,2400)},
+    {id:'B', s:1, size:'545 × 2400', at:[2692,1210], pts:rect(2420,GB,545,2400)},
+    {id:'C', s:2, size:'1080 × 2400', at:[4440,1210], pts:rect(3900,GB,L-3900,2400)},
+    {id:'D', s:3, size:'1820 × 1200', at:[1510,690], pts:rect(600,90,1820,1200)},
+    {id:'E', s:3, size:'935 × 300', at:[3432,2260], pts:rect(2965,2110,935,300)},
+    {id:'F', s:4, size:'1820 × 255', at:[1510,2282], pts:rect(600,2155,1820,255)},
+    {id:'G', s:4, size:'1820 × 80', at:[1510,50], pts:rect(600,GB,1820,80)},
   ];
   // offcut blocks behind joins that have no wood: [x, y, w, h]
   const X = [[600,35,35,1220],[2385,35,35,1220],[565,2225,90,140],[2365,2225,90,140],[2930,2180,90,185],[3845,2180,90,185]];
@@ -831,7 +834,7 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
 
   // the wall, seen from outside
   const w = document.getElementById('gpWall');
-  w.setAttribute('viewBox', `-160 -120 ${L+320} ${H+120+260}`);
+  w.setAttribute('viewBox', `-160 -240 ${L+320} ${H+240+120}`);
   const e = (tag, a, par=w) => el(tag, a, par);
   const tx = (par, x, y, str, cls, rot=false) => {
     const n = e('text', Object.assign({x, y, class:cls, 'text-anchor':'middle', 'dominant-baseline':'central'}, rot ? {transform:`rotate(-90 ${x} ${y})`} : {}), par);
@@ -841,8 +844,7 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
     if (!['plate','stud','cal','trim','crip','head','sill','nog'].includes(m.t)) continue;
     e('rect', {x:m.x, y:SY(m.y+m.h), width:m.w, height:m.h, fill:'var(--cavity)', stroke:'var(--edge)', 'stroke-width':3});
   }
-  for (const [x0, x1] of [[0,2965],[3900,L]])
-    e('rect', {x:x0, y:SY(GB), width:x1-x0, height:GB-10, fill:'var(--ply)', stroke:'var(--edge)', 'stroke-width':4});
+  e('rect', {x:0, y:SY(H), width:L, height:H-GT, fill:'var(--ply)', stroke:'var(--edge)', 'stroke-width':4});
   for (const p of P){
     e('polygon', {points:poly(p.pts.map(([x,y]) => [x, SY(y)])), fill:`var(--g${p.s})`, 'fill-opacity':.62, stroke:'var(--ink)', 'stroke-width':7, 'stroke-linejoin':'round'});
   }
@@ -850,12 +852,13 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
     e('rect', {x, y:SY(y+bh), width:bw, height:bh, fill:'none', stroke:'var(--accent)', 'stroke-width':9, 'stroke-dasharray':'26 14'});
   for (const p of P){
     const [cx, cy] = p.at, tall = p.id < 'D';
+    if (p.id === 'G'){ tx(w, cx-420, SY(cy), p.id, 'gpl'); tx(w, cx+80, SY(cy), p.size, 'gps'); continue; }
     tx(w, cx, SY(cy) - (tall ? 110 : 40), p.id, 'gpl');
     tx(w, cx, SY(cy) + (tall ? 70 : 100), p.size, 'gps');
   }
   tx(w, 1510, SY(1720), 'window', 'mkgap');
   tx(w, 3432, SY(1100), 'door', 'mkgap');
-  tx(w, 1480, SY(-90), 'ply strip · 80 high, 10 off the floor', 'gps');
+  tx(w, L/2, SY(H)-110, 'ply strip · 25 high along the top', 'gps');
 
   // the four sheets, with the pieces laid out on them
   const c = document.getElementById('gpCut');
@@ -872,20 +875,20 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
     {n:2, ox:1500, oy:0, W:1200, Hs:2400, put:[
       {id:'C', f:([x,y]) => [x-3900, 2400-(y-GB)]}]},
     {n:3, ox:3000, oy:0, W:2400, Hs:1200, put:[
-      {id:'D', f:([x,y]) => [x-600, 1200-(y-GB)]},
+      {id:'D', f:([x,y]) => [x-600, 1200-(y-90)]},
       {id:'E', f:([x,y]) => [1820+(y-2110), x-2965], turned:true}]},
-    {n:4, ox:3000, oy:1500, W:2400, Hs:1200, keep:[0,0,2400,920], put:[
-      {id:'F', f:([x,y]) => [x-600, 1200-(y-2155)]}]},
+    {n:4, ox:3000, oy:1500, W:2400, Hs:1200, keep:[[0,80,1820,865],[1820,0,580,1200]], cut:[[[1820,0],[1820,1200]]], put:[
+      {id:'F', f:([x,y]) => [x-600, 1200-(y-2155)]},
+      {id:'G', f:([x,y]) => [x-600, 80-(y-GB)]}]},
   ];
   for (const sh of SH){
     const g = e('g', {transform:`translate(${sh.ox} ${sh.oy})`}, c);
     e('rect', {width:sh.W, height:sh.Hs, fill:'url(#gpHatch)'}, g);
-    if (sh.keep){
-      const [kx, ky, kw, kh] = sh.keep;
+    for (const [kx, ky, kw, kh] of sh.keep || []){
       e('rect', {x:kx, y:ky, width:kw, height:kh, fill:'var(--card)'}, g);
-      tx(g, kx+kw/2, ky+kh/2, 'keep · 2400 × 920', 'gps');
+      tx(g, kx+kw/2, ky+kh/2, kw > kh ? `keep · ${kw} × ${kh}` : 'keep', 'gps');
     }
-    const cuts = [];
+    const cuts = [...(sh.cut || [])];
     for (const pl of sh.put){
       const p = P.find(q => q.id === pl.id), pts = p.pts.map(pl.f);
       e('polygon', {points:poly(pts), fill:`var(--g${p.s})`, 'fill-opacity':.75}, g);
@@ -897,6 +900,7 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
       });
       const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
       const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
+      if (p.id === 'G'){ tx(g, cx, cy, `G · ${p.size}`, 'gps'); continue; }
       if (pl.turned){ tx(g, cx, cy-60, p.id, 'gpl'); tx(g, cx, cy+150, 'turned', 'gps', true); }
       else { tx(g, cx, cy-60, p.id, 'gpl'); tx(g, cx, cy+90, p.size, 'gps'); }
     }
@@ -906,7 +910,7 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
   }
 
   const lg = document.getElementById('gpLegend');
-  for (const [c2, n] of [['--g1','Sheet 1 · A, B'],['--g2','Sheet 2 · C'],['--g3','Sheet 3 · D, E'],['--g4','Sheet 4 · F'],['--ply','Ply strip'],['--accent','Offcut block']]){
+  for (const [c2, n] of [['--g1','Sheet 1 · A, B'],['--g2','Sheet 2 · C'],['--g3','Sheet 3 · D, E'],['--g4','Sheet 4 · F, G'],['--ply','Ply strip'],['--accent','Offcut block']]){
     const sp = document.createElement('span'); const i = document.createElement('i');
     i.style.background = `var(${c2})`; sp.append(i, n); lg.appendChild(sp);
   }
