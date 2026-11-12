@@ -15,6 +15,7 @@
     --plate:#7f96ad; --stud:#86ab8c; --trim:#5d9468; --crip:#b4cfb8; --cal:#3d8a84; --nog:#d9a05e;
     --head:#a8653a; --sill:#9db0c2; --jamb:#9c7c58; --pack:#d6b258; --leaf:#7a5c40;
     --frame:#b98a6a; --glass:#8fb4c4; --osb:#c9a25e; --ply:#cdb48a; --insul:#ecdfb3; --tie:rgba(193,78,56,.22);
+    --g1:#6f9fd0; --g2:#9b87cc; --g3:#d9975a; --g4:#4fa898;
     --f-display:'Archivo', system-ui, -apple-system, sans-serif;
     --f-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -23,12 +24,14 @@
       --bg:#15181c; --card:#1c2025; --ink:#e9e7e2; --ink2:#9aa0a6; --line:rgba(233,231,226,.14);
       --accent:#ff8a68; --accent-soft:rgba(255,138,104,.14); --halo:#1c2025; --edge:rgba(6,8,10,.7);
       --cavity:#262b31; --hi:#2a3036; --crip:#9dbaa2; --insul:#4a4433; --tie:rgba(255,138,104,.26); color-scheme:dark;
+      --g1:#7fb0e0; --g2:#ad9ae0; --g3:#e5a56a; --g4:#62bcaa; --ply:#a8936c;
     }
   }
   :root[data-theme="dark"]{
     --bg:#15181c; --card:#1c2025; --ink:#e9e7e2; --ink2:#9aa0a6; --line:rgba(233,231,226,.14);
     --accent:#ff8a68; --accent-soft:rgba(255,138,104,.14); --halo:#1c2025; --edge:rgba(6,8,10,.7);
     --cavity:#262b31; --hi:#2a3036; --crip:#9dbaa2; --insul:#4a4433; --tie:rgba(255,138,104,.26); color-scheme:dark;
+      --g1:#7fb0e0; --g2:#ad9ae0; --g3:#e5a56a; --g4:#62bcaa; --ply:#a8936c;
   }
   *{box-sizing:border-box}
   body{
@@ -66,6 +69,13 @@
   .mks{font:500 76px var(--f-mono); fill:var(--ink2); paint-order:stroke; stroke:var(--halo); stroke-width:16; stroke-linejoin:round}
   .mkgap{font:500 64px var(--f-mono); fill:var(--ink2)}
   .mt td.list{white-space:normal; text-align:right}
+  #gpWall, #gpCut{display:block; width:100%; height:auto}
+  .gpl{font:800 170px var(--f-display); fill:var(--ink); paint-order:stroke; stroke:var(--halo); stroke-width:22; stroke-linejoin:round}
+  .gps{font:500 66px var(--f-mono); fill:var(--ink); paint-order:stroke; stroke:var(--halo); stroke-width:16; stroke-linejoin:round}
+  .gpt{font:700 92px var(--f-display); fill:var(--ink2)}
+  .gpsum{display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13.5px; margin:0 0 4px}
+  .gpsum b{font-family:var(--f-mono); color:var(--accent); font-weight:600}
+  ol.steps ol{margin:6px 0 0; padding-left:18px; display:grid; gap:5px}
   .mt tr.sub td{color:var(--ink2); font-size:11px; text-transform:uppercase; letter-spacing:.07em; font-weight:700; padding-top:14px; border-top:0}
   .mt td.hl{color:var(--accent); font-weight:600}
   .mkgrid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:18px; align-items:start}
@@ -145,6 +155,7 @@
     .tlbl{font-size:50px} .tlbl2{font-size:44px} .tdim{font-size:46px}
     .pcap{flex-basis:100%}
     .mkm{font-size:170px; stroke-width:30} .mks{font-size:140px; stroke-width:26} .mkgap{font-size:110px}
+    .gpl{font-size:260px; stroke-width:30} .gps{display:none} .gpt{font-size:150px}
   }
 </style>
 
@@ -168,6 +179,7 @@
   <div class="tabs" role="tablist" aria-label="Page">
     <button role="tab" id="tWall" aria-selected="true" aria-controls="pWall">Whole wall</button>
     <button role="tab" id="tMark" aria-selected="false" aria-controls="pMark" tabindex="-1">Mark out</button>
+    <button role="tab" id="tGyp" aria-selected="false" aria-controls="pGyp" tabindex="-1">Gyprock</button>
   </div>
 
   <div class="panel" id="pMark" role="tabpanel" aria-labelledby="tMark" hidden>
@@ -210,6 +222,60 @@
           <li>At each number, draw a square line across both planks, then a second line <span class="mono">35</span> further on, away from the end you measured from (<span class="mono">90</span> for the corner strips). Put an X between the lines so you know which side the upright goes.</li>
           <li>Short uprights only go on one plank: the ones under the window on the bottom plank, the ones above the beams on the top plank.</li>
           <li>Check before you screw: the window gap is <span class="mono">600–2420</span> from the window end and the door gap <span class="mono">1080–2015</span> from the door end once the beam supports sit beside the tall uprights (the dashed outlines). They need no marks of their own.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <div class="panel" id="pGyp" role="tabpanel" aria-labelledby="tGyp" hidden>
+    <section class="card">
+      <h2>Gyprock on the outside · seen from outside · 1200 × 2400 sheets</h2>
+      <p class="gpsum"><span><b>4</b> sheets</span><span><b>22</b> cuts</span><span>one <b>2400 × 920</b> piece left over for the inside</span></p>
+      <svg id="gpWall" role="img" aria-label="Wall B seen from outside covered in six gyprock pieces, A to F, with a ply strip along the bottom"></svg>
+      <div class="legend" id="gpLegend"></div>
+      <p class="cap">Every join lands halfway across an upright, so both pieces get screwed into wood. That's why the strips beside the window and door carry a thin tab, <span class="mono">53</span> wide, down the side of each gap.</p>
+    </section>
+    <section class="card">
+      <h2>Where each piece comes from · red lines are cuts, hatching is waste</h2>
+      <svg id="gpCut" role="img" aria-label="The four sheets with pieces A to F marked out on them"></svg>
+    </section>
+    <div class="mkgrid">
+      <section class="card">
+        <h2>Cutting · lay each sheet face up, top end at the top</h2>
+        <ol class="steps">
+          <li><b>Sheet 1 → A and B</b>
+            <ol>
+              <li>Cut <span class="mono">55</span> off one end, so it's <span class="mono">2345</span> long.</li>
+              <li>Cut along the length at <span class="mono">600</span>. That's A.</li>
+              <li>Cut <span class="mono">55</span> off the long edge of the rest. That's B, <span class="mono">545</span> wide.</li>
+              <li>A, on the edge that faces the window: a notch <span class="mono">53</span> deep, <span class="mono">1200</span> up from the bottom, and another <span class="mono">280</span> down from the top.</li>
+              <li>B, the same two notches on its window edge. On its door edge, one notch <span class="mono">53</span> deep, <span class="mono">325</span> down from the top.</li>
+            </ol></li>
+          <li><b>Sheet 2 → C</b>
+            <ol>
+              <li>Cut <span class="mono">55</span> off one end, then along the length at <span class="mono">1080</span>.</li>
+              <li>On the edge beside the door: a notch <span class="mono">53</span> deep, <span class="mono">325</span> down from the top.</li>
+            </ol></li>
+          <li><b>Sheet 3 → D and E</b>
+            <ol>
+              <li>Cut across at <span class="mono">1925</span>. That's D, which goes under the window lying on its side, uncut along its height.</li>
+              <li>From the <span class="mono">475</span>-wide piece left, cut a strip <span class="mono">325</span> wide, then cut it to <span class="mono">1040</span>. That's E, above the door.</li>
+            </ol></li>
+          <li><b>Sheet 4 → F</b>
+            <ol>
+              <li>Cut a strip <span class="mono">280</span> wide along the long edge, then cut it to <span class="mono">1925</span>. That's F, above the window.</li>
+              <li>Keep the <span class="mono">2400 × 920</span> that's left for the inside walls.</li>
+            </ol></li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Putting it up</h2>
+        <ol class="steps">
+          <li>Measure the real gaps first. The tabs are <span class="mono">53</span> on paper: from the middle of the tall upright to the edge of the gap. The window came out <span class="mono">1815</span>, so one of its tabs may need to be a few mm narrower.</li>
+          <li>Ply strip first: <span class="mono">80</span> high along the bottom, <span class="mono">10</span> off the floor, either side of the door. Joining it on an upright is fine. It's what lets D be one whole sheet, and it takes the knocks at floor level better than gyprock.</li>
+          <li>Hang A, D, F, then B, E, C. Each piece sits on the ply strip or the piece below it, and its top lands flush with the top of the wall.</li>
+          <li>Screws <span class="mono">12</span> in from each edge, every <span class="mono">200</span> along the edges and <span class="mono">300</span> across the middle.</li>
+          <li>Run acoustic sealant along every join and along the top of the ply strip.</li>
         </ol>
       </section>
     </div>
@@ -743,9 +809,108 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
   }
 }
 
+/* ---------- gyprock layout ---------- */
+{
+  const GB = 90;   // gyprock starts on an 80 ply strip, 10 off the floor
+  const rect = (x, y, w, h) => [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+  // pieces in wall coordinates; every vertical join sits on the middle of an upright
+  const P = [
+    {id:'A', s:1, size:'600 × 2345', at:[274,1150],
+      pts:[[0,GB],[547.5,GB],[547.5,1290],[600,1290],[600,2155],[547.5,2155],[547.5,H],[0,H]]},
+    {id:'B', s:1, size:'545 × 2345', at:[2692,1150],
+      pts:[[2472.5,GB],[2965,GB],[2965,2110],[2912.5,2110],[2912.5,H],[2472.5,H],[2472.5,2155],[2420,2155],[2420,1290],[2472.5,1290]]},
+    {id:'C', s:2, size:'1080 × 2345', at:[4466,1150],
+      pts:[[3900,GB],[L,GB],[L,H],[3952.5,H],[3952.5,2110],[3900,2110]]},
+    {id:'D', s:3, size:'1925 × 1200', at:[1510,640], pts:rect(547.5,GB,1925,1200)},
+    {id:'E', s:3, size:'1040 × 325', at:[3432,2272], pts:rect(2912.5,2110,1040,325)},
+    {id:'F', s:4, size:'1925 × 280', at:[1510,2295], pts:rect(547.5,2155,1925,280)},
+  ];
+  const poly = pts => pts.map(([x,y]) => `${x},${y}`).join(' ');
+
+  // the wall, seen from outside
+  const w = document.getElementById('gpWall');
+  w.setAttribute('viewBox', `-160 -120 ${L+320} ${H+120+260}`);
+  const e = (tag, a, par=w) => el(tag, a, par);
+  const tx = (par, x, y, str, cls, rot=false) => {
+    const n = e('text', Object.assign({x, y, class:cls, 'text-anchor':'middle', 'dominant-baseline':'central'}, rot ? {transform:`rotate(-90 ${x} ${y})`} : {}), par);
+    n.textContent = str; return n; };
+  e('line', {class:'ground', x1:-120, y1:SY(0), x2:L+120, y2:SY(0)});
+  for (const m of M){
+    if (!['plate','stud','cal','trim','crip','head','sill','nog'].includes(m.t)) continue;
+    e('rect', {x:m.x, y:SY(m.y+m.h), width:m.w, height:m.h, fill:'var(--cavity)', stroke:'var(--edge)', 'stroke-width':3});
+  }
+  for (const [x0, x1] of [[0,2965],[3900,L]])
+    e('rect', {x:x0, y:SY(GB), width:x1-x0, height:GB-10, fill:'var(--ply)', stroke:'var(--edge)', 'stroke-width':4});
+  for (const p of P){
+    e('polygon', {points:poly(p.pts.map(([x,y]) => [x, SY(y)])), fill:`var(--g${p.s})`, 'fill-opacity':.62, stroke:'var(--ink)', 'stroke-width':7, 'stroke-linejoin':'round'});
+  }
+  for (const p of P){
+    const [cx, cy] = p.at, tall = p.id < 'D';
+    tx(w, cx, SY(cy) - (tall ? 110 : 40), p.id, 'gpl');
+    tx(w, cx, SY(cy) + (tall ? 70 : 100), p.size, 'gps');
+  }
+  tx(w, 1510, SY(1720), 'window', 'mkgap');
+  tx(w, 3432, SY(1100), 'door', 'mkgap');
+  tx(w, 1480, SY(-90), 'ply strip · 80 high, 10 off the floor', 'gps');
+
+  // the four sheets, with the pieces laid out on them
+  const c = document.getElementById('gpCut');
+  c.setAttribute('viewBox', `-80 -230 ${5400+160} ${2700+230+80}`);
+  const defs = e('defs', {}, c);
+  const pat = e('pattern', {id:'gpHatch', width:44, height:44, patternUnits:'userSpaceOnUse', patternTransform:'rotate(45)'}, defs);
+  e('rect', {width:44, height:44, fill:'var(--cavity)'}, pat);
+  e('line', {x1:0, y1:0, x2:0, y2:44, stroke:'var(--ink2)', 'stroke-width':9, opacity:.35}, pat);
+  // each sheet: where it sits, its size, and how wall points map onto it
+  const SH = [
+    {n:1, ox:0, oy:0, W:1200, Hs:2400, put:[
+      {id:'A', f:([x,y]) => [x, 2400-(y-GB)]},
+      {id:'B', f:([x,y]) => [600+(x-2420), 2400-(y-GB)]}]},
+    {n:2, ox:1500, oy:0, W:1200, Hs:2400, put:[
+      {id:'C', f:([x,y]) => [x-3900, 2400-(y-GB)]}]},
+    {n:3, ox:3000, oy:0, W:2400, Hs:1200, put:[
+      {id:'D', f:([x,y]) => [x-547.5, 1200-(y-GB)]},
+      {id:'E', f:([x,y]) => [1925+(y-2110), x-2912.5], turned:true}]},
+    {n:4, ox:3000, oy:1500, W:2400, Hs:1200, keep:[0,0,2400,920], put:[
+      {id:'F', f:([x,y]) => [x-547.5, 1200-(y-2155)]}]},
+  ];
+  for (const sh of SH){
+    const g = e('g', {transform:`translate(${sh.ox} ${sh.oy})`}, c);
+    e('rect', {width:sh.W, height:sh.Hs, fill:'url(#gpHatch)'}, g);
+    if (sh.keep){
+      const [kx, ky, kw, kh] = sh.keep;
+      e('rect', {x:kx, y:ky, width:kw, height:kh, fill:'var(--card)'}, g);
+      tx(g, kx+kw/2, ky+kh/2, 'keep · 2400 × 920', 'gps');
+    }
+    const cuts = [];
+    for (const pl of sh.put){
+      const p = P.find(q => q.id === pl.id), pts = p.pts.map(pl.f);
+      e('polygon', {points:poly(pts), fill:`var(--g${p.s})`, 'fill-opacity':.75}, g);
+      // red only where a piece edge isn't the sheet's own edge
+      pts.forEach((a, i) => {
+        const b = pts[(i+1) % pts.length];
+        const onEdge = (a[0]===b[0] && (a[0]===0 || a[0]===sh.W)) || (a[1]===b[1] && (a[1]===0 || a[1]===sh.Hs));
+        if (!onEdge) cuts.push([a, b]);
+      });
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
+      if (pl.turned){ tx(g, cx, cy-60, p.id, 'gpl'); tx(g, cx, cy+150, 'turned', 'gps', true); }
+      else { tx(g, cx, cy-60, p.id, 'gpl'); tx(g, cx, cy+90, p.size, 'gps'); }
+    }
+    for (const [a, b] of cuts) e('line', {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke:'var(--accent)', 'stroke-width':12, 'stroke-linecap':'round'}, g);
+    e('rect', {width:sh.W, height:sh.Hs, fill:'none', stroke:'var(--ink2)', 'stroke-width':6}, g);
+    const t = e('text', {x:0, y:-50, class:'gpt'}, g); t.textContent = `Sheet ${sh.n}`;
+  }
+
+  const lg = document.getElementById('gpLegend');
+  for (const [c2, n] of [['--g1','Sheet 1 · A, B'],['--g2','Sheet 2 · C'],['--g3','Sheet 3 · D, E'],['--g4','Sheet 4 · F'],['--ply','Ply strip']]){
+    const sp = document.createElement('span'); const i = document.createElement('i');
+    i.style.background = `var(${c2})`; sp.append(i, n); lg.appendChild(sp);
+  }
+}
+
 /* ---------- tabs ---------- */
 {
-  const tabs = [document.getElementById('tWall'), document.getElementById('tMark')];
+  const tabs = [document.getElementById('tWall'), document.getElementById('tMark'), document.getElementById('tGyp')];
   const ctrls = document.querySelector('header.top .ctrls');
   const pick = (t, focus) => {
     for (const b of tabs){
@@ -764,6 +929,7 @@ for (const k of ['plate','stud','cal','trim','crip','head','sill','nog','jamb','
     });
   });
   if (location.hash === '#markout') pick(tabs[1]);
+  if (location.hash === '#gyprock') pick(tabs[2]);
 }
 
 setView(inside);
