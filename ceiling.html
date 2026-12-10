@@ -9,7 +9,7 @@
   :root{
     --bg:#eef0ec; --card:#f8f9f6; --ink:#26292b; --ink2:#5f6468; --line:rgba(38,41,43,.16);
     --accent:#c14e38; --halo:#f8f9f6; --edge:rgba(38,41,43,.55); --cavity:#e3e6e0;
-    --rim:#7f96ad; --joist:#86ab8c; --beam:#c9853f; --wall:#d6d9d2; --gyp:#b9b2a6;
+    --rim:#7f96ad; --joist:#86ab8c; --beam:#c9853f; --wall:#d6d9d2; --gyp:#e8a0b6;
     --f-display:'Archivo', system-ui, -apple-system, sans-serif;
     --f-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -17,13 +17,13 @@
     :root:not([data-theme="light"]){
       --bg:#15181c; --card:#1c2025; --ink:#e9e7e2; --ink2:#9aa0a6; --line:rgba(233,231,226,.14);
       --accent:#ff8a68; --halo:#1c2025; --edge:rgba(6,8,10,.7); --cavity:#262b31;
-      --rim:#8ea6bd; --joist:#8fb795; --beam:#e09a52; --wall:#30363d; --gyp:#8c867c; color-scheme:dark;
+      --rim:#8ea6bd; --joist:#8fb795; --beam:#e09a52; --wall:#30363d; --gyp:#d98aa3; color-scheme:dark;
     }
   }
   :root[data-theme="dark"]{
     --bg:#15181c; --card:#1c2025; --ink:#e9e7e2; --ink2:#9aa0a6; --line:rgba(233,231,226,.14);
     --accent:#ff8a68; --halo:#1c2025; --edge:rgba(6,8,10,.7); --cavity:#262b31;
-    --rim:#8ea6bd; --joist:#8fb795; --beam:#e09a52; --wall:#30363d; --gyp:#8c867c; color-scheme:dark;
+    --rim:#8ea6bd; --joist:#8fb795; --beam:#e09a52; --wall:#30363d; --gyp:#d98aa3; color-scheme:dark;
   }
   *{box-sizing:border-box}
   body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-display); font-size:14px; line-height:1.5;
@@ -59,7 +59,7 @@
 <div class="wrap">
   <header>
     <h1>Ceiling frame</h1>
-    <p class="sub">Sits on top of the walls · 5035 × 3535 · one LVL beam down the middle, 90×35 for everything else · all sizes in mm</p>
+    <p class="sub">Sits on top of the walls · 5035 × 3535 · one LVL beam down the middle sitting on the end walls, 90×35 for everything else · all sizes in mm</p>
   </header>
 
   <section class="card">
@@ -69,8 +69,8 @@
   </section>
 
   <section class="card">
-    <h2>Cut across the room · the beam hangs down, it can't stick up</h2>
-    <svg id="sec" role="img" aria-label="Section across the room showing the beam hanging 210 below the ceiling and the 90 by 35 pieces hung off its sides"></svg>
+    <h2>Side on, cut across the room · the beam sits on top and sticks up 210 · gyprock in pink</h2>
+    <svg id="sec" role="img" aria-label="Side view across the room: the beam sticks up 210 above the 90 by 35 pieces, with a flat pink gyprock ceiling underneath"></svg>
   </section>
 
   <div class="grid">
@@ -91,9 +91,9 @@
       <ul>
         <li><b>Each 90×35 spans 1710</b>, wall to beam. That's well inside what it can carry, so it holds up two layers of gyprock without sagging.</li>
         <li><b>The beam carries the middle</b> across the full 5 m. At 300 deep it sags under 12 over time. A 240 would sag about twice that.</li>
-        <li><b>It hangs down because there's no room above.</b> The 3D model has only about 100 to the warehouse roof at the low end, and a 300 beam sitting on top would stick up 210. Measure that gap. If you really have 250 or more, it can sit up on the walls instead and the ceiling stays flat.</li>
+        <li><b>It sits on top, so the ceiling underneath is flat.</b> That needs at least <span class="mono">250</span> clear above the frame along the whole length. The 3D model shows only about 100 at the low end, so measure before you buy. If the room isn't there, the beam hangs 210 down into the room instead.</li>
         <li><b>The pieces are 400 apart</b>, so the ends of 2400 ceiling sheets land on wood. Inside, the room is 4800 between the end walls, exactly two sheets.</li>
-        <li><b>Headroom under the beam is about 2220.</b> That's fine to walk under, and the door gap is lower.</li>
+        <li><b>Full headroom</b> right across the room, with nothing to box in.</li>
       </ul>
     </section>
   </div>
@@ -101,11 +101,11 @@
   <section class="card">
     <h2>Putting it together</h2>
     <ol>
-      <li><b>Posts under the beam:</b> in each end wall, at the middle, two 90×35 uprights screwed together. Cut them so their tops sit <span class="mono">210</span> below the top of the wall. Cut the wall's top planks back <span class="mono">45</span> there so the beam drops into the slot.</li>
-      <li><b>Lift the beam in</b>, standing on edge, onto both posts. Its top lines up with the top of the outer frame. Screw it to the posts and through the wall's top planks into its sides.</li>
+      <li><b>Posts under the beam:</b> in each end wall, at the middle, two 90×35 uprights screwed together, right under where the beam lands.</li>
+      <li><b>Lift the beam on</b>, standing on edge, so it sits on top of both end walls. Its bottom lines up with the bottom of the outer frame. Screw it down at an angle into the wall's top planks.</li>
       <li><b>Outer frame</b> as before, on the walls. The two end pieces are cut in two where the beam passes through.</li>
       <li><b>Mark both sides of the beam and both long sides of the frame</b> at the red numbers. Each mark is the middle of a piece.</li>
-      <li><b>Hang the 90×35s</b>: hanger on the beam, top flush with the beam's top. The other end sits on the wall and is screwed through the outer frame. Add one more piece tight against the inside of each end wall, so the sheet edges there have wood too.</li>
+      <li><b>Hang the 90×35s</b>: hanger on the beam, with the bottom of each piece flush with the bottom of the beam. The other end sits on the wall and is screwed through the outer frame. Add one more piece tight against the inside of each end wall, so the sheet edges there have wood too.</li>
       <li><b>Don't stand on it.</b> It's built to hold a ceiling, not a person. Lay a plank across several pieces if you need to get up there.</li>
     </ol>
   </section>
@@ -134,7 +134,7 @@
     piece(x, y, w, h, 'var(--rim)');
   // beam
   piece(0, BY, LX, BW, 'var(--beam)');
-  tx(p, 2517, BY - 120, 'BEAM · 300 × 45 LVL · 5035 long · hangs 210 below', 'lbl');
+  tx(p, 2517, BY - 120, 'BEAM · 300 × 45 LVL · 5035 long · sticks up 210', 'lbl');
   tx(p, 2517, 880, '90×35 · 1710 long', 'note');
   tx(p, 2517, 2660, '90×35 · 1710 long', 'note');
   // marks along the top
@@ -153,31 +153,27 @@
   // ---------- section across ----------
   const s = document.getElementById('sec');
   // z up from the top of the walls; draw with SVG y = -z
-  s.setAttribute('viewBox', `-260 -560 ${LY+520} 1280`);
+  s.setAttribute('viewBox', `-260 -560 ${LY+520} 900`);
   const r = (y, z0, w, h, fill, extra={}) => el('rect', Object.assign({x:y, y:-(z0+h), width:w, height:h, fill, stroke:'var(--edge)', 'stroke-width':4}, extra), s);
-  // warehouse roof at the low end
-  el('line', {x1:-200, y1:-190, x2:LY+200, y2:-190, stroke:'var(--ink2)', 'stroke-width':6, 'stroke-dasharray':'30 16'}, s);
-  tx(s, LY/2+700, -240, 'warehouse roof · ≈100 above at the low end', 'note');
-  // a beam on top would hit it
-  r(BY, 0, BW, 300, 'none', {stroke:'var(--accent)', 'stroke-dasharray':'16 10', 'stroke-width':5});
-  tx(s, BY+90, -330, '✕ sitting on top it would hit', 'mk', 'start');
+  // warehouse roof: needs at least 250 clear above the frame
+  el('line', {x1:-200, y1:-340, x2:LY+200, y2:-340, stroke:'var(--ink2)', 'stroke-width':6, 'stroke-dasharray':'30 16'}, s);
+  tx(s, LY/2+700, -390, 'warehouse roof · needs 250+ above the frame', 'note');
   // walls
   r(0, -560, 90, 560, 'var(--wall)'); r(LY-90, -560, 90, 560, 'var(--wall)');
-  // gyprock ceiling, wrapping the beam
+  // gyprock ceiling, flat under everything
   const g = 26;
-  el('path', {d:`M90 ${g/2} H${BY-g/2} V${210+g/2} H${BY+BW+g/2} V${g/2} H${LY-90}`, fill:'none', stroke:'var(--gyp)', 'stroke-width':g}, s);
-  // short pieces (seen end-on along their length) and outer frame
+  el('line', {x1:90, y1:g/2, x2:LY-90, y2:g/2, stroke:'var(--gyp)', 'stroke-width':g}, s);
+  // short pieces and outer frame
   r(35, 0, JL, 90, 'var(--joist)'); r(BY+BW, 0, JL, 90, 'var(--joist)');
   r(0, 0, 35, 90, 'var(--rim)'); r(LY-35, 0, 35, 90, 'var(--rim)');
-  // beam
-  r(BY, -210, BW, 300, 'var(--beam)');
-  // hangers
+  // beam, bottom flush with the short pieces
+  r(BY, 0, BW, 300, 'var(--beam)');
   for (const y of [BY-35, BY+BW]) el('rect', {x:y, y:-92, width:35, height:96, fill:'none', stroke:'var(--ink)', 'stroke-width':5}, s);
-  tx(s, BY-60, 160, 'hangers', 'note', 'end');
+  tx(s, BY-70, -230, 'beam sticks up 210', 'note', 'end');
+  tx(s, BY+BW+70, -230, 'hangers each side', 'note', 'start');
   tx(s, 900, -45, '90×35 · 1710', 'lbl'); tx(s, LY-900, -45, '90×35 · 1710', 'lbl');
-  tx(s, BY+BW+60, 300, 'beam hangs 210 · ≈2220 headroom under it', 'note', 'start');
-  tx(s, 45, -430, 'front wall', 'note', 'start'); tx(s, LY-45, -430, 'back wall', 'note', 'end');
-  tx(s, BY+22, 420, 'gyprock wraps the beam', 'note');
+  tx(s, LY/2, 110, 'gyprock · flat right across', 'mk');
+  tx(s, 45, -470, 'front wall', 'note', 'start'); tx(s, LY-45, -470, 'back wall', 'note', 'end');
 })();
 </script>
 
