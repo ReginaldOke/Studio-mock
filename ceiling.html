@@ -106,6 +106,7 @@
       <li><b>Outer frame</b> as before, on the walls. The two end pieces are cut in two where the beam passes through.</li>
       <li><b>Mark both sides of the beam and both long sides of the frame</b> at the red numbers. Each mark is the middle of a piece.</li>
       <li><b>Hang the 90×35s</b>: hanger on the beam, with the bottom of each piece flush with the bottom of the beam. The other end sits on the wall and is screwed through the outer frame. Add one more piece tight against the inside of each end wall, so the sheet edges there have wood too.</li>
+      <li><b>Gyprock on top</b>: lay it over the 90×35s, cut to butt up to each side of the beam, and run acoustic sealant along both beam edges. The pieces under it are 400 apart, so it's screwed down on the same lines as the ceiling below.</li>
       <li><b>Don't stand on it.</b> It's built to hold a ceiling, not a person. Lay a plank across several pieces if you need to get up there.</li>
     </ol>
   </section>
@@ -173,6 +174,10 @@
   tx(s, BY+BW+70, -230, 'hangers each side', 'note', 'start');
   tx(s, 900, -45, '90×35 · 1710', 'lbl'); tx(s, LY-900, -45, '90×35 · 1710', 'lbl');
   tx(s, LY/2, 110, 'gyprock · flat right across', 'mk');
+  // gyprock on top too, butting up to each side of the beam
+  el('line', {x1:0, y1:-90-g/2, x2:BY, y2:-90-g/2, stroke:'var(--gyp)', 'stroke-width':g}, s);
+  el('line', {x1:BY+BW, y1:-90-g/2, x2:LY, y2:-90-g/2, stroke:'var(--gyp)', 'stroke-width':g}, s);
+  tx(s, 900, -150, 'gyprock on top · butts up to the beam', 'note'); tx(s, LY-900, -150, 'gyprock on top · butts up to the beam', 'note');
   tx(s, 45, -470, 'front wall', 'note', 'start'); tx(s, LY-45, -470, 'back wall', 'note', 'end');
 })();
 </script>
